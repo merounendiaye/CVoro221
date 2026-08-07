@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>CVpro221 — Découvre la plateforme</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --teal:#1B4B48;
+    --teal-dark:#123634;
+    --teal-light:#E8F0EF;
+    --gold:#B08D3E;
+    --gold-light:#F3E9D3;
+    --ink:#242422;
+    --grey:#6E6E6E;
+    --line:#E2E2DE;
+    --paper:#FFFFFF;
+    --bg:#F6F4EF;
+    --error:#B23B3B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.55;
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 6%;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:20;
+  }
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo-badge{
+    width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(145deg,var(--teal),var(--teal-dark));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:700;color:var(--gold);font-size:15px;
+    flex-shrink:0;
+  }
+  .logo-text{font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--teal);}
+  .logo-text span{color:var(--gold);}
+  .nav-cta{
+    background:var(--teal);color:#fff;border:none;border-radius:8px;
+    padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer;
+    font-family:'Inter',sans-serif;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    text-align:center;
+    padding:80px 6% 60px;
+    background:radial-gradient(circle at 50% 0%, var(--teal-light) 0%, var(--bg) 60%);
+  }
+  .hero .eyebrow{
+    display:inline-block;background:var(--gold-light);color:#6b5726;
+    font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:6px 14px;border-radius:20px;margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:'Fraunces',serif;
+    font-size:clamp(30px,4.4vw,46px);
+    font-weight:600;
+    color:var(--teal);
+    margin-bottom:16px;
+  }
+  .hero h1 span{color:var(--gold);}
+  .hero p{
+    font-size:15.5px;color:var(--grey);
+    max-width:560px;margin:0 auto 30px;
+  }
+  .hero .hero-btn{
+    background:var(--teal);color:#fff;border:none;border-radius:9px;
+    padding:14px 30px;font-size:14.5px;font-weight:700;cursor:pointer;
+    font-family:'Inter',sans-serif;
+  }
+  .hero .hero-btn:hover{background:var(--teal-dark);}
+
+  /* ===== DISCOVER SECTION ===== */
+  .discover{
+    max-width:1040px;margin:0 auto;padding:20px 6% 70px;
+  }
+  .discover h2{
+    font-family:'Fraunces',serif;font-size:26px;font-weight:600;
+    color:var(--ink);text-align:center;margin-bottom:10px;
+  }
+  .discover .sub{text-align:center;color:var(--grey);font-size:14px;margin-bottom:44px;}
+  .feature-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  }
+  @media (max-width:760px){ .feature-grid{grid-template-columns:1fr;} }
+  .feature{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:26px 22px;
+  }
+  .feature .ico{
+    width:42px;height:42px;border-radius:10px;background:var(--teal-light);
+    display:flex;align-items:center;justify-content:center;
+    font-size:19px;color:var(--teal);margin-bottom:14px;
+  }
+  .feature h3{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  .feature p{font-size:12.5px;color:var(--grey);}
+
+  .price-strip{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--teal);color:#fff;border-radius:14px;
+    padding:26px 30px;margin-top:44px;flex-wrap:wrap;gap:16px;
+  }
+  .price-strip .l{font-family:'Fraunces',serif;font-size:19px;font-weight:600;}
+  .price-strip .l span{color:var(--gold);}
+  .price-strip .r{font-size:13px;color:#EDEDED;}
+  .price-strip .r b{color:var(--gold);font-size:16px;}
+
+  /* ===== SIGNUP SECTION ===== */
+  .signup-section{
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    padding:70px 6% 90px;
+  }
+  .signup-section h2{
+    font-family:'Fraunces',serif;font-size:24px;font-weight:600;
+    text-align:center;color:var(--ink);margin-bottom:8px;
+  }
+  .signup-section .sub{text-align:center;color:var(--grey);font-size:13.5px;margin-bottom:36px;}
+
+  .signup-card{
+    max-width:420px;margin:0 auto;
+    background:var(--bg);border:1px solid var(--line);border-radius:16px;
+    padding:32px 30px;
+  }
+  .progress-track{
+    display:flex;gap:6px;margin-bottom:26px;
+  }
+  .progress-track .seg{flex:1;height:4px;border-radius:3px;background:var(--line);}
+  .progress-track .seg.done{background:var(--gold);}
+
+  .fgroup{margin-bottom:16px;transition:opacity .2s;}
+  .fgroup.locked{opacity:.4;}
+  .fgroup label{
+    display:flex;justify-content:space-between;
+    font-size:11.5px;font-weight:600;letter-spacing:.02em;
+    text-transform:uppercase;color:var(--teal);margin-bottom:5px;
+  }
+  .fgroup label .req{color:var(--gold);font-weight:700;}
+  .fgroup input{
+    width:100%;border:1.5px solid var(--line);border-radius:8px;
+    padding:11px 12px;font-family:'Inter',sans-serif;font-size:13.5px;
+    background:#FCFCFA;
+  }
+  .fgroup input:focus{outline:none;border-color:var(--gold);}
+  .fgroup input:disabled{background:#EFEFEC;cursor:not-allowed;}
+  .fgroup.error input{border-color:var(--error);}
+  .fgroup .err-msg{display:none;font-size:11px;color:var(--error);margin-top:4px;}
+  .fgroup.error .err-msg{display:block;}
+
+  .method-group{margin-bottom:22px;transition:opacity .2s;}
+  .method-group.locked{opacity:.4;}
+  .method-group label.title{
+    display:block;font-size:11.5px;font-weight:600;letter-spacing:.02em;
+    text-transform:uppercase;color:var(--teal);margin-bottom:8px;
+  }
+  .methods{display:flex;flex-direction:column;gap:8px;}
+  .method{
+    display:flex;align-items:center;gap:10px;
+    border:1.5px solid var(--line);border-radius:8px;
+    padding:11px 13px;cursor:pointer;font-size:13.5px;font-weight:600;
+    background:#FCFCFA;
+  }
+  .method:hover{border-color:var(--gold);}
+  .method input{accent-color:var(--teal);}
+  .method.selected{border-color:var(--gold);background:var(--teal-light);}
+  .method.disabled{pointer-events:none;}
+
+  .submit-btn{
+    width:100%;padding:14px;border:none;border-radius:9px;
+    background:var(--teal);color:#fff;font-size:14.5px;font-weight:700;
+    cursor:pointer;font-family:'Inter',sans-serif;
+  }
+  .submit-btn:disabled{background:#B7C4C2;cursor:not-allowed;}
+  .fine-print{font-size:10.5px;color:var(--grey);text-align:center;margin-top:12px;}
+  .global-error{
+    display:none;background:#FBEAEA;color:var(--error);
+    font-size:12px;border-radius:8px;padding:10px 12px;margin-bottom:16px;
+  }
+
+  .success{display:none;text-align:center;}
+  .success .icon{
+    width:56px;height:56px;border-radius:50%;background:var(--teal-light);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+    font-size:26px;color:var(--teal);
+  }
+  .success h3{font-family:'Fraunces',serif;font-size:19px;color:var(--teal);margin-bottom:8px;}
+  .success p{font-size:13px;color:var(--grey);margin-bottom:20px;}
+  .success .go-btn{
+    background:var(--teal);color:#fff;border:none;border-radius:8px;
+    padding:12px 24px;font-size:13.5px;font-weight:700;cursor:pointer;
+  }
+
+  footer{
+    text-align:center;padding:26px 6%;
+    font-size:11.5px;color:var(--grey);
+    border-top:1px solid var(--line);
+    background:var(--paper);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-badge">CV</div>
+    <div class="logo-text">CVpro<span>221</span></div>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Créer mon compte</button>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">Nouveau au Sénégal</div>
+  <h1>Ton CV professionnel,<br>en quelques minutes avec <span>CVpro221</span></h1>
+  <p>La plateforme qui permet aux étudiants, professeurs et chercheurs d'emploi de créer un CV soigné, sans compétences en design — inscription requise pour accéder au générateur.</p>
+  <button class="hero-btn" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Découvrir et m'inscrire</button>
+</div>
+
+<div class="discover">
+  <h2>Découvre la plateforme</h2>
+  <p class="sub">Ce que tu débloques dès ton inscription</p>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="ico">▦</div>
+      <h3>5 formats de CV</h3>
+      <p>Bandeau, Barre latérale, Sobre/ATS, Classique et Créatif — un modèle pour chaque type de candidature.</p>
+    </div>
+    <div class="feature">
+      <div class="ico">◐</div>
+      <h3>15 palettes de couleurs</h3>
+      <p>Change le fond et les accents de ton CV en un clic, sans perdre ce que tu as déjà rempli.</p>
+    </div>
+    <div class="feature">
+      <div class="ico">⇩</div>
+      <h3>Aperçu en temps réel</h3>
+      <p>Ton CV se construit sous tes yeux pendant que tu remplis le formulaire.</p>
+    </div>
+    <div class="feature">
+      <div class="ico">🖼</div>
+      <h3>Photo recadrée automatiquement</h3>
+      <p>Ajoute ta photo, elle est mise en forme automatiquement selon le modèle choisi.</p>
+    </div>
+    <div class="feature">
+      <div class="ico">🔒</div>
+      <h3>Compte personnel</h3>
+      <p>Ton CV et tes informations restent liés à ton compte, accessibles quand tu reviens.</p>
+    </div>
+    <div class="feature">
+      <div class="ico">₣</div>
+      <h3>Paiement local</h3>
+      <p>Wave, Orange Money ou carte bancaire — adapté aux moyens de paiement au Sénégal.</p>
+    </div>
+  </div>
+
+  <div class="price-strip">
+    <div class="l">Accès complet <span>CVpro221</span></div>
+    <div class="r">Accès complet dès inscription et paiement : <b>500 FCFA</b> (~0,76&nbsp;€ / ~0,82&nbsp;$)</div>
+  </div>
+</div>
+
+<div class="signup-section" id="signup">
+  <h2>Crée ton compte pour continuer</h2>
+  <p class="sub">L'accès au générateur de CV est réservé aux personnes inscrites.</p>
+
+  <div class="signup-card">
+
+    <div id="form-view">
+      <div class="progress-track">
+        <div class="seg" id="seg-1"></div>
+        <div class="seg" id="seg-2"></div>
+        <div class="seg" id="seg-3"></div>
+        <div class="seg" id="seg-4"></div>
+      </div>
+
+      <div class="global-error" id="global-error">Merci de remplir chaque champ dans l'ordre avant de continuer — il manque des informations.</div>
+
+      <div class="fgroup" id="g-name">
+        <label>Nom complet <span class="req">obligatoire</span></label>
+        <input type="text" id="s-name" placeholder="Prénom Nom">
+        <div class="err-msg">Ce champ est obligatoire.</div>
+      </div>
+
+      <div class="fgroup locked" id="g-phone">
+        <label>Téléphone <span class="req">obligatoire</span></label>
+        <input type="tel" id="s-phone" placeholder="+221 ..." disabled>
+        <div class="err-msg">Ce champ est obligatoire.</div>
+      </div>
+
+      <div class="fgroup locked" id="g-email">
+        <label>Email <span class="req">obligatoire</span></label>
+        <input type="email" id="s-email" placeholder="nom@email.com" disabled>
+        <div class="err-msg">Entre une adresse email valide.</div>
+      </div>
+
+      <div class="fgroup locked" id="g-password">
+        <label>Mot de passe <span class="req">obligatoire</span></label>
+        <input type="password" id="s-password" placeholder="6 caractères minimum" disabled>
+        <div class="err-msg">6 caractères minimum.</div>
+      </div>
+
+      <div class="method-group locked" id="g-method">
+        <label class="title">Mode de paiement <span class="req">obligatoire</span></label>
+        <div class="methods" id="methods">
+          <label class="method disabled" data-m="wave"><input type="radio" name="pay" value="Wave" disabled> Wave</label>
+          <label class="method disabled" data-m="om"><input type="radio" name="pay" value="Orange Money" disabled> Orange Money</label>
+          <label class="method disabled" data-m="cb"><input type="radio" name="pay" value="Carte bancaire" disabled> Carte bancaire</label>
+        </div>
+      </div>
+
+      <button class="submit-btn" id="submit-btn" type="button" disabled>Créer mon compte & payer 500 FCFA</button>
+      <p class="fine-print">Le paiement est requis pour créer ton compte — aucun accès n'est possible sans lui. Démonstration : aucune donnée n'est transmise.</p>
+    </div>
+
+    <div id="success-view" class="success">
+      <div class="icon">✓</div>
+      <h3>Bienvenue sur CVpro221</h3>
+      <p id="success-msg">Ton compte est créé et ton paiement est confirmé. Ton accès est débloqué.</p>
+      <a class="go-btn" id="go-btn" href="Generateur_CV_Prototype.html?paid=1" style="display:inline-block;text-decoration:none;">Accéder au générateur de CV</a>
+      <p class="fine-print" style="margin-top:14px;">Ouvre ce lien en gardant les deux fichiers dans le même dossier.</p>
+    </div>
+
+  </div>
+</div>
+
+<footer>© 2026 CVpro221 — Fait au Sénégal, pour les étudiants, professeurs et chercheurs d'emploi.</footer>
+
+<script>
+const fields = ['name','phone','email','password'];
+const segs = ['seg-1','seg-2','seg-3','seg-4'];
+
+function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+function validators(){
+  return {
+    name: () => document.getElementById('s-name').value.trim().length > 0,
+    phone: () => document.getElementById('s-phone').value.trim().length >= 8,
+    email: () => isValidEmail(document.getElementById('s-email').value.trim()),
+    password: () => document.getElementById('s-password').value.length >= 6,
+  };
+}
+
+function unlockNext(){
+  const v = validators();
+  let allPrevValid = true;
+
+  fields.forEach((f, i) => {
+    const group = document.getElementById('g-' + f);
+    const input = document.getElementById('s-' + f);
+
+    if(allPrevValid){
+      group.classList.remove('locked');
+      input.disabled = false;
+    } else {
+      group.classList.add('locked');
+      input.disabled = true;
+    }
+
+    // update progress segment for this field once it's valid
+    document.getElementById(segs[i]).classList.toggle('done', v[f]());
+
+    if(!v[f]()) allPrevValid = false;
+  });
+
+  // payment methods unlock only once all 4 fields are valid
+  const methodGroup = document.getElementById('g-method');
+  const methodInputs = document.querySelectorAll('.method input');
+  const methodLabels = document.querySelectorAll('.method');
+  if(allPrevValid){
+    methodGroup.classList.remove('locked');
+    methodInputs.forEach(i => i.disabled = false);
+    methodLabels.forEach(l => l.classList.remove('disabled'));
+  } else {
+    methodGroup.classList.add('locked');
+    methodInputs.forEach(i => i.disabled = true);
+    methodLabels.forEach(l => l.classList.add('disabled'));
+  }
+
+  const methodChosen = document.querySelector('input[name=pay]:checked');
+  document.getElementById('submit-btn').disabled = !(allPrevValid && methodChosen);
+}
+
+['s-name','s-phone','s-email','s-password'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    document.getElementById('global-error').style.display = 'none';
+    unlockNext();
+  });
+});
+
+document.querySelectorAll('.method').forEach(m => {
+  m.addEventListener('click', () => {
+    if(m.classList.contains('disabled')) return;
+    document.querySelectorAll('.method').forEach(x => x.classList.remove('selected'));
+    m.classList.add('selected');
+    m.querySelector('input').checked = true;
+    unlockNext();
+  });
+});
+
+document.getElementById('submit-btn').addEventListener('click', async () => {
+  const v = validators();
+  let firstInvalid = null;
+
+  fields.forEach(f => {
+    const group = document.getElementById('g-' + f);
+    if(!v[f]()){
+      group.classList.add('error');
+      if(!firstInvalid) firstInvalid = group;
+    } else {
+      group.classList.remove('error');
+    }
+  });
+
+  const method = document.querySelector('input[name=pay]:checked');
+
+  if(firstInvalid || !method){
+    document.getElementById('global-error').style.display = 'block';
+    if(firstInvalid) firstInvalid.querySelector('input').focus();
+    return;
+  }
+
+  // ⚠️ Remplace cette URL par l'adresse réelle de ton serveur une fois déployé
+  const API_URL = 'https://REMPLACE-PAR-TON-SERVEUR.onrender.com';
+
+  const submitBtn = document.getElementById('submit-btn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Redirection vers le paiement...';
+
+  try {
+    const res = await fetch(`${API_URL}/api/create-payment`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: document.getElementById('s-name').value.trim(),
+        email: document.getElementById('s-email').value.trim(),
+        phone: document.getElementById('s-phone').value.trim(),
+      }),
+    });
+    const data = await res.json();
+
+    if(data.payment_url){
+      // Redirige réellement vers la page de paiement Wave / Orange Money / carte de PayDunya
+      window.location.href = data.payment_url;
+    } else {
+      alert('Le paiement n\'a pas pu être initié : ' + (data.error || 'erreur inconnue.'));
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Créer mon compte & payer 500 FCFA';
+    }
+  } catch (err) {
+    alert('Impossible de contacter le serveur de paiement. Vérifie qu\'il est bien déployé et que l\'adresse API_URL est correcte.');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Créer mon compte & payer 500 FCFA';
+  }
+});
+
+unlockNext();
+</script>
+</body>
+</html>
